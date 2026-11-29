@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101812">
-  <meta name="description" content="Ta collection personnelle de photographie animalière.">
+  <meta name="theme-color" content="#d9363e">
+  <meta name="description" content="Ton Pokédex animalier personnel : espèces observées, fiches et photographies.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <title>Fauna — Mon atlas animalier</title>
+  <link rel="stylesheet" href="design.css">
+  <title>Fauna — Pokédex animalier</title>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
@@ -24,14 +25,25 @@
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">TON CARNET DE TERRAIN NUMÉRIQUE</p>
-        <h1>La nature,<br><em>dans ta collection.</em></h1>
-        <p class="hero-sub">Chaque rencontre mérite sa place. Organise tes observations et tes plus belles photographies animalières.</p>
-        <button id="addSpeciesHero" class="btn btn-primary">＋ Ajouter une espèce</button>
+        <p class="eyebrow">FAUNA / POKÉDEX ANIMALIER</p>
+        <h1>Ton Pokédex,<br><em>grandeur nature.</em></h1>
+        <p class="hero-sub">Répertorie les espèces croisées sur le terrain, complète leurs fiches et retrouve toutes tes photographies au même endroit.</p>
+        <button id="addSpeciesHero" class="btn btn-primary">＋ Enregistrer une espèce</button>
       </div>
       <div class="hero-art" aria-hidden="true">
-        <div class="hero-orbit"></div><div class="hero-number">01</div>
-        <div class="hero-caption">OBSERVE · IDENTIFIE · COLLECTIONNE</div>
+        <div class="device-label"><span class="device-led"></span> FAUNA / MODE TERRAIN</div>
+        <div class="device-screen">
+          <svg class="paw-mark" viewBox="0 0 100 100" aria-hidden="true">
+            <ellipse cx="50" cy="66" rx="24" ry="19" />
+            <ellipse cx="22" cy="39" rx="9" ry="13" transform="rotate(-25 22 39)" />
+            <ellipse cx="42" cy="25" rx="9" ry="13" transform="rotate(-8 42 25)" />
+            <ellipse cx="62" cy="25" rx="9" ry="13" transform="rotate(8 62 25)" />
+            <ellipse cx="80" cy="39" rx="9" ry="13" transform="rotate(25 80 39)" />
+          </svg>
+          <span class="screen-title">POKÉDEX ANIMALIER</span>
+          <span class="screen-subtitle">Tes observations, réunies au même endroit.</span>
+        </div>
+        <div class="device-controls"><span></span><span></span><span></span><b>FAUNA</b></div>
       </div>
     </section>
 
@@ -43,8 +55,8 @@
 
     <section class="collection-section">
       <div class="section-head">
-        <div><p class="eyebrow">TON INVENTAIRE</p><h2>Ma collection <span id="collectionTotal" class="muted-count">0</span></h2></div>
-        <button id="addSpeciesTop" class="btn btn-primary small">＋ Nouvelle espèce</button>
+        <div><p class="eyebrow">INDEX DES ESPÈCES</p><h2>Mon Pokédex <span id="collectionTotal" class="muted-count">0</span></h2></div>
+        <button id="addSpeciesTop" class="btn btn-primary small">＋ Ajouter une fiche</button>
       </div>
       <div class="toolbar">
         <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Rechercher une espèce…" autocomplete="off"></label>
@@ -53,14 +65,14 @@
       </div>
       <div id="speciesGrid" class="species-grid"></div>
       <div id="emptyState" class="empty-state">
-        <div class="empty-icon">✳</div><h3>Ta collection commence ici</h3>
-        <p>Ajoute ta première espèce, puis importe les photos que tu souhaites lui associer.</p>
-        <button class="btn btn-primary" id="emptyAdd">Créer ma première fiche</button>
+        <div class="empty-icon">＋</div><h3>Ton Pokédex est encore vide</h3>
+        <p>Enregistre ta première observation, puis ajoute les photographies associées à sa fiche.</p>
+        <button class="btn btn-primary" id="emptyAdd">Créer la première fiche</button>
       </div>
     </section>
   </main>
 
-  <footer><span>FAUNA / ATLAS PERSONNEL</span><span>Fait pour garder une trace de chaque rencontre.</span></footer>
+  <footer><span>FAUNA / POKÉDEX ANIMALIER</span><span>Un index personnel de tes rencontres avec la faune.</span></footer>
 
   <dialog id="speciesDialog" class="modal">
     <form id="speciesForm" class="modal-card">
@@ -81,7 +93,7 @@
 
   <dialog id="detailDialog" class="modal modal-wide">
     <div class="detail-card">
-      <div class="detail-head"><button id="backToCollection" class="text-btn">← Ma collection</button><div class="detail-actions"><button id="editSpecies" class="btn btn-outline small">Modifier</button><button id="deleteSpecies" class="btn btn-danger small">Supprimer</button></div></div>
+      <div class="detail-head"><button id="backToCollection" class="text-btn">← Mon Pokédex</button><div class="detail-actions"><button id="editSpecies" class="btn btn-outline small">Modifier</button><button id="deleteSpecies" class="btn btn-danger small">Supprimer</button></div></div>
       <div class="detail-title"><div><p id="detailCategory" class="eyebrow"></p><h2 id="detailName"></h2><p id="detailScientific" class="scientific"></p></div><div id="detailLocation" class="location-tag"></div></div>
       <p id="detailNotes" class="detail-notes"></p>
       <div class="gallery-head"><div><h3>Photographies</h3><span id="detailPhotoCount" class="muted-count">0 photo</span></div><label class="btn btn-primary small upload-label">＋ Ajouter des photos<input id="photoInput" type="file" accept="image/*" multiple hidden></label></div>

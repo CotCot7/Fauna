@@ -1,11 +1,11 @@
 {
-  "name": "Fauna — Mon atlas animalier",
+  "name": "Fauna — Pokédex animalier",
   "short_name": "Fauna",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#101812",
-  "theme_color": "#101812",
-  "description": "Collection personnelle de photographie animalière.",
+  "background_color": "#eef0f3",
+  "theme_color": "#d9363e",
+  "description": "Pokédex personnel pour répertorier tes observations animalières.",
   "icons": [
     {
       "src": "icons/icon.svg",
